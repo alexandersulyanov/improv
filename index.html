@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://alexandersulyanov.github.io/improv/">
-<meta property="og:image" content="https://alexandersulyanov.github.io/improv/og.png?v=2">
+<meta property="og:image" content="https://alexandersulyanov.github.io/improv/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -239,8 +239,25 @@ document.querySelectorAll('[data-tg]').forEach(a => a.href = 'https://t.me/Alexa
 
 // ----- Окна Zoom -----
 const INK = '#191b2b';
-const people = [ // фон, лицо, одежда, рукав, причёска
-  ['#ff8a66', '#ffd9e0', '#191b2b', '#33375a', 'M55 46C52 20 108 18 106 46 96 34 70 32 55 46Z'],
+// Саша: шарж. Кудри из кружков, пробор, очки, усы с бородкой.
+const HAIR = '#3a2219', CURL = '#7a4b36', both = a => a.concat(a.map(([x, y, q]) => [160 - x, y, q]));
+const dots = (a, c) => a.map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`).join('');
+const curls = a => `<g fill="none" stroke="${CURL}" stroke-width="1.7" stroke-linecap="round">${a.map(([x, y, q]) => `<path d="M${x - q} ${y}a${q} ${q} 0 1 1 ${q} ${q}q-${q * .7} 0-${q * .6}-${q * .7}"/>`).join('')}</g>`;
+const sasha = {
+  back: `<path d="M80 12C52 10 34 40 31 74 32 98 48 104 80 100 112 104 128 98 129 74 126 40 108 10 80 12Z" fill="${HAIR}"/>`
+    + dots(both([[72, 14, 9], [58, 18, 10], [46, 28, 10], [38, 41, 10], [32, 55, 10.5], [28, 70, 11], [29, 85, 11], [38, 97, 10], [50, 100, 8]]), HAIR)
+    + curls(both([[57, 18, 4], [45, 29, 4], [37, 42, 4.2], [31, 56, 4.2], [27, 71, 4.4], [29, 86, 4.4], [39, 96, 4]])),
+  front: `<path d="M56 60C56 86 70 88 80 88S104 86 104 60C102 70 98 70 95 65 92 59 68 59 65 65 62 70 58 70 56 60Z" fill="${HAIR}" opacity=".15"/>`
+    + `<path d="M65 63C64 82 72 87 80 87S96 82 95 63C93 75 90 79 80 79S67 75 65 63Z" fill="${HAIR}"/>`
+    + `<path d="M64 67C66 59 74 58 80 61 86 58 94 59 96 67 91 63 86 64 80 64S69 63 64 67Z" fill="${HAIR}"/>`
+    + `<path d="M80 50q5 7-1 7.5" fill="none" stroke="#d98f73" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M62 41q7-5 14-1M84 40q7-4 14 1" fill="none" stroke="${HAIR}" stroke-width="3.6" stroke-linecap="round"/>`
+    + `<path d="M80 17C76 25 59 27 55 46 54 60 52 74 53 88 42 92 38 70 42 48 46 24 62 12 80 14 98 12 114 24 118 48 122 70 118 92 107 88 108 74 106 60 105 46 101 27 84 25 80 17Z" fill="${HAIR}"/><path d="M80 6V18" stroke="#ffd6c2" stroke-width="1.6" stroke-linecap="round"/>`
+    + dots(both([[56, 38, 5.5], [52.5, 49, 6], [51, 61, 6.5], [50, 73, 7], [50, 85, 7]]), HAIR)
+    + curls(both([[66, 19, 3.4], [54, 31, 3.6], [49, 45, 3.8], [47, 60, 4], [48, 75, 4], [50, 87, 3.6]])),
+  over: `<g fill="none" stroke="${INK}" stroke-width="1.9"><circle cx="70.5" cy="51" r="9"/><circle cx="89.5" cy="51" r="9"/><path d="M78.5 49q1.5-1.5 3 0"/></g>`};
+const people = [ // фон, лицо, одежда, рукав, причёска, особый рисунок
+  ['#ff8a66', '#ffd6c2', '#2f6f60', '#245a4d', '', sasha],
   ['#ffc2d1', '#ff8a66', '#2f5bd3', '#1f3f9c', 'M54 62C44 18 116 14 107 64 104 40 92 36 78 36 64 36 57 44 54 62Z'],
   ['#9adbbd', '#cbb8ff', '#ff8a66', '#e2653f', 'M58 34C56 22 66 26 68 18 74 26 80 14 86 24 92 16 98 26 104 32 92 28 70 28 58 34Z'],
   ['#cbb8ff', '#ffc2d1', '#1c7a5e', '#125a44', 'M80 12a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM56 44C60 24 100 24 104 44 92 34 68 34 56 44Z'],
@@ -254,11 +271,12 @@ const eyes = ['<circle cx="71" cy="51" r="3.4"/><circle cx="89" cy="51" r="3.4"/
   '<circle cx="71" cy="51" r="3.4"/><path d="M84 52h10" stroke="#191b2b" stroke-width="2.6" stroke-linecap="round"/>'];
 const line2 = p => `<path d="${p}" fill="none" stroke="#191b2b" stroke-width="2.8" stroke-linecap="round"/>`;
 const mouths = [line2('M70 64q10 10 20 0'), line2('M72 67h15'), line2('M69 67q5.5-6 11 0t11 0'),
-  '<path d="M71 62h18q0 14-9 14t-9-14Z"/>', '<ellipse cx="80" cy="67" rx="4.5" ry="6"/>'];
+  '<path d="M71 62h18q0 14-9 14t-9-14Z"/>', '<ellipse cx="80" cy="68" rx="4.5" ry="6"/>',
+  '<path d="M70 65h20q0 12-10 12t-10-12Z"/><path d="M72 65h16v3.5q-8 2-16 0Z" fill="#fff"/>'];
 const arm = (n, x, c, h) => `<g data-a="${n}" data-x="${x}"><path d="M0 0V-34" stroke="${c}" stroke-width="15" stroke-linecap="round"/><g data-b="${n}"><path d="M0 0V-26" stroke="${c}" stroke-width="13" stroke-linecap="round"/><circle cy="-33" r="8.5" fill="${h}"/></g></g>`;
-const draw = ([bg, face, body, sleeve, hair], i) => `<div class="w" style="background:${bg}"><svg viewBox="0 0 160 120" aria-hidden="true">
-<path d="M28 124C28 98 48 88 80 88s52 10 52 36Z" fill="${body}"/><path d="M71 70h18v20q-9 9-18 0Z" fill="${face}"/><path d="M71 78q9 7 18 0v5q-9 7-18 0Z" fill="${INK}" opacity=".18"/>
-<g data-h><ellipse cx="80" cy="52" rx="25" ry="28" fill="${face}"/><path d="${hair}" fill="${INK}"/><g data-e></g><g data-m></g></g>${arm(0, 38, sleeve, face)}${arm(1, 122, sleeve, face)}</svg><span>${i || '0<em> Саша</em>'}</span></div>`;
+const draw = ([bg, face, body, sleeve, hair, own], i) => `<div class="w" style="background:${bg}"><svg viewBox="0 0 160 120" aria-hidden="true">
+${own ? `<g data-h>${own.back}</g>` : ''}<path d="M28 124C28 98 48 88 80 88s52 10 52 36Z" fill="${body}"/><path d="M71 70h18v20q-9 9-18 0Z" fill="${face}"/><path d="M71 78q9 7 18 0v5q-9 7-18 0Z" fill="${INK}" opacity=".18"/>
+<g data-h><ellipse cx="80" cy="52" rx="25" ry="${own ? 32 : 28}" fill="${face}"/>${own ? own.front : `<path d="${hair}" fill="${INK}"/>`}<g data-e></g><g data-m></g>${own ? own.over : ''}</g>${arm(0, 38, sleeve, face)}${arm(1, 122, sleeve, face)}</svg><span>${i || '0<em> Саша</em>'}</span></div>`;
 const zoom = $('#zoom');
 zoom.innerHTML = people.map(draw).join('');
 zoom.insertAdjacentHTML('beforeend', '<a class="w you" href="#go">Здесь<br>вы</a>');
@@ -271,9 +289,9 @@ const move = first => wins.forEach((s, i) => {
     q(`[data-a="${n}"]`).style.transform = `translate(${n ? 122 : 38}px,106px) rotate(${p[n * 2]}deg)`;
     q(`[data-b="${n}"]`).style.transform = `translate(0,-34px) rotate(${p[n * 2 + 1]}deg)`;
   });
-  q('[data-h]').style.transform = `translate(80px,84px) rotate(${p[4]}deg) translate(-80px,-84px)`;
+  s.querySelectorAll('[data-h]').forEach(g => g.style.transform = `translate(80px,84px) rotate(${p[4]}deg) translate(-80px,-84px)`);
   q('[data-e]').innerHTML = first ? eyes[[0, 1, 0, 2, 1][i]] : pick(eyes);
-  q('[data-m]').innerHTML = first ? mouths[[3, 4, 1, 0, 2][i]] : pick(mouths);
+  q('[data-m]').innerHTML = first ? mouths[[5, 4, 1, 0, 2][i]] : pick(mouths);
 });
 move(true);
 
