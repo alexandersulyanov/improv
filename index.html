@@ -88,6 +88,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go .when{margin-top:1.25rem}
 .go .when small,.go .alt{color:#dfe7ff}
 .go a:not(.btn){color:#fff}
+.slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem;padding:clamp(1.25rem,3vw,2rem);border-radius:1.5rem;background:var(--deep);scroll-margin:1.5rem}
+.slot>div{flex:1 1 20rem}
+.slot h3{font-size:1.6rem;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.slot p{margin-top:.5rem;max-width:40rem;color:#dfe7ff}
+.slot .btn{background:#fff}
+.slot .btn:hover{background:var(--mint)}
 dl{border-bottom:1px solid #7f9cea}
 dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid #7f9cea}
 dt{color:#dfe7ff}
@@ -102,6 +108,7 @@ dd{font-weight:600}
 .safe .three{grid-template-columns:repeat(3,1fr)}
 .who .in{grid-template-columns:4fr 9fr}
 .go .in{grid-template-columns:1fr 1fr;align-items:start}
+.slot{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w svg g{transition:none}}
 </style>
@@ -115,7 +122,7 @@ dd{font-weight:600}
       <p class="lead">Собираемся в Zoom, разгоняем ассоциации, придумываем истории по одному предложению и занимаемся всякой ерундой в том же духе. Опыт не нужен.</p>
       <p class="when" data-when>Дату пришлю в ответ на сообщение</p>
       <a class="btn" data-tg href="https://t.me/AlexanderUlyanov">Записаться в Telegram</a>
-      <p class="alt">Или напишите в личку <a href="https://www.threads.com/@sasha.ulyanov">Threads</a>.</p>
+      <p class="alt">Или напишите в личку <a href="https://www.threads.com/@sasha.ulyanov">Threads</a>.<br>Время не подходит? <a href="#slot">Напишите, когда удобно</a>.</p>
     </div>
     <div class="game">
       <div class="ask">
@@ -195,6 +202,13 @@ dd{font-weight:600}
       <div><dt>Опыт</dt><dd>не нужен, рады новичкам</dd></div>
       <div><dt>Донат</dt><dd>по желанию, после занятия</dd></div>
     </dl>
+    <div class="slot" id="slot">
+      <div>
+        <h3>Время не подходит?</h3>
+        <p>Если хотите попасть на занятия, напишите, какие дни и часы вам удобны. Добавлю вас в список ожидания и, может быть, открою подходящий слот.</p>
+      </div>
+      <a class="btn" href="https://t.me/AlexanderUlyanov?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B8%D0%BC%D0%BF%D1%80%D0%BE%D0%B2%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8E%2C%20%D0%BD%D0%BE%20%D1%8D%D1%82%D0%BE%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%B4%D1%85%D0%BE%D0%B4%D0%B8%D1%82.%20%D0%9C%D0%BD%D0%B5%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%20%28%D0%B4%D0%BD%D0%B8%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%2C%20%D1%87%D0%B0%D1%81%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BF%D0%BE%D1%8F%D1%81%29%3A%20">Предложить время</a>
+    </div>
   </div>
 </footer>
 
