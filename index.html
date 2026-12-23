@@ -64,6 +64,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .you:hover{background:var(--blue)}
 .hint{margin-top:1rem;color:#dfe7ff}
 
+.why{background:var(--pink);color:var(--dark)}
+.why .sub{margin-top:.9rem;font-size:clamp(1.125rem,2.2vw,1.3rem);line-height:1.45;max-width:36rem}
+.reasons{list-style:none;margin:clamp(1.5rem,4vw,2.75rem) 0 0;padding:0;display:grid;gap:1.5rem 2.5rem}
+.reasons li{border-top:2px solid var(--dark);padding-top:.9rem;line-height:1.45}
+.reasons b{display:block;margin-bottom:.35rem;font-size:1.35rem;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.for{margin-top:clamp(2rem,4vw,3rem);max-width:46rem;font-size:1.125rem;line-height:1.5}
+@media(min-width:40rem){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .steps{list-style:none;margin-top:clamp(1.5rem,4vw,3rem)}
 .steps li{display:grid;gap:.75rem 2.5rem;padding:1.75rem 0;border-top:2px solid var(--line)}
 .steps h3{font-size:1.6rem;line-height:1.15;font-weight:800;letter-spacing:-.015em}
@@ -106,6 +114,7 @@ dd{font-weight:600}
 @media(min-width:56rem){
 .hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .steps li{grid-template-columns:3fr 5fr 5fr;align-items:start}
+.reasons{grid-template-columns:repeat(3,minmax(0,1fr))}
 .safe .three{grid-template-columns:repeat(3,1fr)}
 .who .in{grid-template-columns:4fr 9fr}
 .go .in{grid-template-columns:1fr 1fr;align-items:start}
@@ -137,6 +146,22 @@ dd{font-weight:600}
 </header>
 
 <main>
+<section class="band why">
+  <div class="in">
+    <h2>Зачем приходят</h2>
+    <p class="sub">Каждый берёт своё.</p>
+    <ul class="reasons">
+      <li><b>Размять голову</b>Это тренажёрка для мозгов: ассоциации уводят куда угодно, и мысли перестают ходить по одним и тем же дорожкам.</li>
+      <li><b>Разрешить себе ошибаться</b>Правильного ответа нет, поэтому ошибка ничего не стоит. В игре с другими разрешить себе это проще, чем в одиночку.</li>
+      <li><b>Побыть в неопределённости</b>Сцена строится на лету. Отвечаете на то, что сказал партнёр, а не на то, что успели продумать.</li>
+      <li><b>Говорить при людях</b>Без готового текста, с паузами и кринжем. Можно тупить, все в том же положении.</li>
+      <li><b>Познакомиться через игру</b>Рассказывать о себе не нужно. Люди узнают друг друга по тому, как играют.</li>
+      <li><b>Просто поиграть</b>Кто-то приходит развлечься. Это тоже хорошая причина.</li>
+    </ul>
+    <p class="for"><b>Для кого.</b> Для тех, кто ни разу не пробовал, и для тех, кто занимался раньше и соскучился по практике. Быть смешным не нужно: шутки заранее готовят в стендапе, а у нас игра.</p>
+  </div>
+</section>
+
 <section class="band">
   <div class="in">
     <h2>Что делаем полтора часа</h2>
